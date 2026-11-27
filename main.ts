@@ -7,7 +7,9 @@
 // and price-checked by the builder on Black Friday itself, 27 Nov 2026,
 // at the store or in a deals source that names it, with the check time and
 // the source on every deal, plus an honest verdict (new low, strong deal,
-// or routine sale) with the evidence for it.
+// or routine sale) with the evidence for it. 20 of the 49 deals were read
+// again on 27 Nov 2026 at 17:45 UTC, and each deal carries its own check
+// time so the board never claims a full re-check that did not happen.
 //
 // This program hands the entry in: it copies app/ and screenshots/ from
 // beside this file to the output directory and writes
