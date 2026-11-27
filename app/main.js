@@ -6,14 +6,16 @@
 // window.__shotReady is false while a page renders and true once it is on
 // screen, so a screenshot script knows when to capture.
 
-import { CHECKED_LABEL, CATEGORIES, STORES, deals } from "./data.js";
+import { CHECKED_LABEL, CHECKED_SUMMARY, CATEGORIES, STORES, deals } from "./data.js";
 import { applyFilters, sortDeals, boardStats } from "./filters.js";
 import { board, dealPage, notFound } from "./views.js";
 
 const app = document.getElementById("app");
 
-// Every deal carries the board-wide check time the data was read at.
-const allDeals = deals.map((d) => ({ ...d, checkedLabel: CHECKED_LABEL }));
+// Every deal carries its own check time: the re-check time for the 20
+// deals read again on 27 Nov 17:45 UTC, the first read (CHECKED_LABEL)
+// for the rest. The board never claims a full re-check that did not happen.
+const allDeals = deals.map((d) => ({ ...d, checkedLabel: d.checked || CHECKED_LABEL }));
 
 function readStateFromHash() {
   const hash = location.hash || "#/";
@@ -25,7 +27,7 @@ function readStateFromHash() {
     category: params.get("category") || "All",
     store: params.get("store") || "All",
     minDiscount: Number(params.get("min") || 0),
-    sort: params.get("sort") || "discount",
+    sort: params.get("sort") || "verdict",
   };
 }
 
@@ -35,7 +37,7 @@ function writeStateToHash(state) {
   if (state.category !== "All") params.set("category", state.category);
   if (state.store !== "All") params.set("store", state.store);
   if (state.minDiscount) params.set("min", String(state.minDiscount));
-  if (state.sort !== "discount") params.set("sort", state.sort);
+  if (state.sort !== "verdict") params.set("sort", state.sort);
   const qs = params.toString();
   history.replaceState(null, "", `#/${qs ? "?" + qs : ""}`);
 }
@@ -61,6 +63,7 @@ function renderBoard(state) {
     categories: CATEGORIES,
     stores: STORES,
     checkedLabel: CHECKED_LABEL,
+    checkedSummary: CHECKED_SUMMARY,
   }, stats);
 
   const rerender = () => {

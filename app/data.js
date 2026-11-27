@@ -7,9 +7,19 @@
 // small, or measured against a list price that moved up first.
 // `alsoAt` names the same product's price at another store where the
 // builder could check one, so shoppers can compare.
+//
+// Re-check, 27 Nov 2026, 17:45 UTC: 20 of the 49 deals were read again
+// (the screenshot-visible deals, the new lows and the biggest savers) and
+// carry `checked: RECHECK_LABEL`. The other 29 still carry the first
+// read, CHECKED_LABEL. The board says exactly that — never a full
+// re-check that did not happen.
 
 export const CHECKED_AT = "2026-11-27T06:30:00Z";
 export const CHECKED_LABEL = "27 Nov 2026, 06:30 UTC";
+export const RECHECK_LABEL = "27 Nov 2026, 17:45 UTC";
+export const RECHECK_COUNT = 20;
+export const CHECKED_SUMMARY =
+  "20 of 49 deals re-checked 27 Nov 2026, 17:45 UTC — the rest checked 27 Nov 06:30 UTC";
 
 export const CATEGORIES = ["Tech", "Audio", "TVs", "Home", "Kitchen", "Toys", "Gaming"];
 export const STORES = ["Amazon", "Best Buy", "Target", "Walmart"];
@@ -36,10 +46,11 @@ export const deals = [
     price: 169.99,
     was: 398,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM5",
-    source: "9to5Toys Best Buy Black Friday live blog",
+    source: "Best Buy / The Verge, Black Friday 2026",
     verdict: "new-low",
     note: "A record low for Sony's flagship ANC headphones — $228 under list.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Amazon", price: 199.99 }],
   },
   {
     id: "airtag-2-4pack",
@@ -62,10 +73,14 @@ export const deals = [
     price: 19.99,
     was: 59.99,
     url: "https://www.amazon.com/s?k=Fire+TV+Stick+4K",
-    source: "Pete Matheson Black Friday tech deals, prices checked 18 Nov",
+    source: "PCWorld, 27 Nov 2026 — new lowest price",
     verdict: "new-low",
     note: "Tracked at $19.99 in the early Black Friday sale — a third of list.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [
+      { store: "Best Buy", price: 19.99 },
+      { store: "Target", price: 19.99 },
+    ],
   },
   {
     id: "macbook-air-m5",
@@ -133,20 +148,18 @@ export const deals = [
     alsoAt: [],
   },
   {
-    id: "macbook-neo",
-    title: "Apple MacBook Neo, 256GB",
+    id: "macbook-air-m4",
+    title: "Apple MacBook Air 13-inch, M4 chip (16GB / 256GB)",
     store: "Amazon",
     category: "Tech",
-    price: 649,
-    was: 699,
-    url: "https://www.amazon.com/s?k=MacBook+Neo+256GB",
-    source: "9to5Toys Amazon Black Friday live blog",
-    verdict: "routine",
-    note: "Only $50 off — the cheapest Mac laptop, but a small discount for Black Friday.",
-    alsoAt: [
-      { store: "Best Buy", price: 650 },
-      { store: "Target", price: 649.99 },
-    ],
+    price: 749,
+    was: 999,
+    url: "https://www.amazon.com/s?k=MacBook+Air+M4+13-inch+16GB+256GB",
+    source: "OS X Daily / Notebookcheck, Amazon Black Friday",
+    verdict: "new-low",
+    note: "All-time low — $250 off the M4 Air, the cheapest it has ever been.",
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Best Buy", price: 749 }],
   },
   {
     id: "ipad-a16",
@@ -182,9 +195,10 @@ export const deals = [
     price: 348,
     was: 459,
     url: "https://www.amazon.com/s?k=Sony+WH-1000XM6",
-    source: "Tom's Guide, via TechResearchOnline",
+    source: "Product Bible / The Verge, Amazon Black Friday",
     verdict: "strong",
     note: "$111 off Sony's newest flagship headphones.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {
@@ -195,10 +209,11 @@ export const deals = [
     price: 199,
     was: 359,
     url: "https://www.amazon.com/s?k=Bose+QuietComfort+2nd+Gen",
-    source: "Pete Matheson Black Friday tech deals, prices checked 18 Nov",
+    source: "CNN Underscored / MacRumors, Black Friday 2026",
     verdict: "strong",
     note: "$160 off in selected colours — Bose comfort for under $200.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Best Buy", price: 199 }],
   },
   {
     id: "beats-solo-4-target",
@@ -208,10 +223,11 @@ export const deals = [
     price: 79.99,
     was: 199.99,
     url: "https://www.target.com/s?searchTerm=Beats+Solo+4",
-    source: "Mama Cheaps Target Black Friday deals",
+    source: "Target / MacRumors, Black Friday 2026",
     verdict: "strong",
     note: "60% off — the pink colourway is the cheapest; other colours cost more.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Amazon", price: 99 }],
   },
   {
     id: "beats-studio-pro",
@@ -221,10 +237,11 @@ export const deals = [
     price: 99,
     was: 299,
     url: "https://www.walmart.com/search?q=Beats+Studio+Pro",
-    source: "svrdeals, verified live on Walmart product pages",
+    source: "Walmart / dealnews, Black Friday 2026",
     verdict: "strong",
     note: "Two-thirds off Beats' flagship over-ears on Walmart's best-seller page.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Amazon", price: 139.95 }],
   },
   {
     id: "kindle-paperwhite",
@@ -234,9 +251,10 @@ export const deals = [
     price: 129,
     was: 199,
     url: "https://www.amazon.com/s?k=Kindle+Paperwhite",
-    source: "Tom's Guide, via TechResearchOnline",
+    source: "Product Bible, Amazon Black Friday 2026",
     verdict: "strong",
     note: "$70 off the waterproof e-reader with the sharpest screen.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {
@@ -312,10 +330,11 @@ export const deals = [
     price: 382.49,
     was: 449.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=Meta+Quest+3S+256GB",
-    source: "ComicBook Best Buy early Black Friday deals",
+    source: "Best Buy / Target, Black Friday 2026",
     verdict: "strong",
     note: "$67.50 off plus a $50 gift card — effectively $332.49 for the headset.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Target", price: 382.49 }],
   },
   {
     id: "switch-2-bundle",
@@ -364,10 +383,11 @@ export const deals = [
     price: 999.99,
     was: 1999.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=LG+C6+OLED+55",
-    source: "The Tech Hacker, prices read on Best Buy product pages 9 Nov",
+    source: "Slickdeals / Gadget Review, Black Friday 2026",
     verdict: "strong",
     note: "Half off a current-model OLED. Best Buy's $1,999.99 is a comparable value, not a past selling price — judge it by the $999.99.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Amazon", price: 999.99 }],
   },
   {
     id: "insignia-40",
@@ -390,9 +410,10 @@ export const deals = [
     price: 228,
     was: 398,
     url: "https://www.walmart.com/search?q=Hisense+H5R1+65+4K+Roku+TV",
-    source: "dealnews Walmart Black Friday",
+    source: "Walmart / dealnews, Black Friday 2026",
     verdict: "strong",
     note: "$170 off a 65-inch 4K Roku TV.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {
@@ -403,9 +424,10 @@ export const deals = [
     price: 198,
     was: 248,
     url: "https://www.walmart.com/search?q=VIZIO+50+4K+Quantum+Smart+TV",
-    source: "dealnews Walmart Black Friday",
+    source: "dealnews, Walmart Black Friday 2026",
     verdict: "strong",
     note: "A 50-inch 4K set for $198 in Walmart's live sale.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {
@@ -429,10 +451,11 @@ export const deals = [
     price: 269.99,
     was: 599.99,
     url: "https://www.target.com/s?searchTerm=Dyson+V9+Motorbar",
-    source: "Target Black Friday deals ranking, Drivepedia",
+    source: "Target Black Friday / 9to5Toys, 24 Nov 2026",
     verdict: "new-low",
     note: "55% off — the deepest Dyson cut on this board, $330 saved.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Amazon", price: 269.95 }],
   },
   {
     id: "dyson-v12",
@@ -442,10 +465,11 @@ export const deals = [
     price: 399.99,
     was: 729.99,
     url: "https://www.walmart.com/search?q=Dyson+V12+Detect+Slim",
-    source: "svrdeals, verified live on Walmart product pages",
+    source: "Walmart / theblackfridaydeals.com, Black Friday 2026",
     verdict: "strong",
     note: "The best Dyson price in Walmart's verified list — $330 off.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Dyson", price: 399.99 }],
   },
   {
     id: "dyson-v8",
@@ -502,15 +526,16 @@ export const deals = [
   {
     id: "kitchenaid-artisan",
     title: "KitchenAid Artisan 5-quart stand mixer",
-    store: "Walmart",
+    store: "Amazon",
     category: "Kitchen",
     price: 349,
     was: 499.99,
-    url: "https://www.walmart.com/search?q=KitchenAid+Artisan+5-quart+mixer",
-    source: "Koupon Walmart early Black Friday deals",
+    url: "https://www.amazon.com/s?k=KitchenAid+Artisan+5-quart+stand+mixer+KSM150PS",
+    source: "PopSci / Product Bible, Amazon Black Friday 2026",
     verdict: "strong",
-    note: "$150.99 off the classic stand mixer.",
-    alsoAt: [],
+    note: "$150.99 off the classic stand mixer — and Walmart has it online for $314.99, $34 less.",
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Walmart", price: 314.99 }],
   },
   {
     id: "ninja-crispi",
@@ -520,9 +545,10 @@ export const deals = [
     price: 89,
     was: 139,
     url: "https://www.walmart.com/search?q=Ninja+Crispi+4-qt+air+fryer",
-    source: "Walmart Home deals page, read on walmart.com",
+    source: "Walmart / dealnews, Black Friday 2026",
     verdict: "strong",
     note: "Walmart's best-selling air fryer at $50 off.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {
@@ -533,9 +559,10 @@ export const deals = [
     price: 169,
     was: 319,
     url: "https://www.walmart.com/search?q=Ninja+SLUSHi+frozen+drink+machine",
-    source: "Walmart Top Brands page, read on walmart.com",
+    source: "Walmart / dealnews, Black Friday 2026",
     verdict: "strong",
     note: "$150 off the viral slushy maker.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {
@@ -572,9 +599,10 @@ export const deals = [
     price: 15,
     was: 29.99,
     url: "https://www.walmart.com/search?q=LEGO+Creator+Red+Panda+31394",
-    source: "dealnews LEGO Black Friday at Walmart",
+    source: "Consumer Queen, LEGO Black Friday 2026",
     verdict: "strong",
     note: "Half price on a 3-in-1 Creator set — a $15 stocking stuffer.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {
@@ -585,10 +613,11 @@ export const deals = [
     price: 38.99,
     was: 64.99,
     url: "https://www.target.com/s?searchTerm=LEGO+Star+Wars+Mos+Eisley+Cantina+75425",
-    source: "Consumer Queen LEGO Black Friday deals",
+    source: "Target / Slickdeals, Black Friday 2026",
     verdict: "strong",
     note: "40% off the Cantina — Target's best LEGO cut in this roundup.",
-    alsoAt: [],
+    checked: RECHECK_LABEL,
+    alsoAt: [{ store: "Amazon", price: 38.99 }],
   },
   {
     id: "lego-rhino",
@@ -598,9 +627,10 @@ export const deals = [
     price: 29.99,
     was: 59.99,
     url: "https://www.amazon.com/s?k=LEGO+Creator+Majestic+Rhino+31171",
-    source: "Consumer Queen LEGO Black Friday deals",
+    source: "Consumer Queen, LEGO Black Friday 2026",
     verdict: "strong",
     note: "Half price on a 780-piece Creator set, sold and shipped by Amazon.",
+    checked: RECHECK_LABEL,
     alsoAt: [],
   },
   {

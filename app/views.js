@@ -3,6 +3,7 @@
 // same way, so the discount a card shows always matches its two prices.
 
 import { discountOf, savedOf } from "./filters.js";
+import { iconFor } from "./icons.js";
 
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const usd = (n) =>
@@ -26,10 +27,14 @@ export function dealCard(deal) {
     <span class="store">${escape(deal.store)}</span>
     <span class="category">${escape(deal.category)}</span>
   </div>
-  <h3><a href="#/deal/${encodeURIComponent(deal.id)}">${escape(deal.title)}</a></h3>
-  <p class="prices"><span class="price">${usd(deal.price)}</span> <s>${usd(deal.was)}</s> <span class="off">−${pct}%</span></p>
-  <p class="save">You save ${usd(savedOf(deal))}</p>
-  <p class="verdict-row">${verdictBadge(deal)}</p>
+  <div class="card-main">
+    <span class="thumb" aria-hidden="true">${iconFor(deal)}</span>
+    <div class="card-body">
+      <h3><a href="#/deal/${encodeURIComponent(deal.id)}">${escape(deal.title)}</a></h3>
+      <p class="prices"><span class="price">${usd(deal.price)}</span> <s>${usd(deal.was)}</s> <span class="off">−${pct}%</span></p>
+    </div>
+  </div>
+  <div class="save-row"><span class="save">You save ${usd(savedOf(deal))}</span>${verdictBadge(deal)}</div>
   <p class="note">${escape(deal.note)}</p>
   <p class="meta">Checked ${escape(deal.checkedLabel)} · ${escape(deal.source)}</p>
   <p class="cta"><a class="btn" href="${escape(deal.url)}" target="_blank" rel="noopener">View at ${escape(deal.store)} ↗</a>
@@ -46,7 +51,7 @@ export function board(deals, filters, stats) {
   return `<section class="hero">
   <p class="kicker">BLACK FRIDAY · 27 NOV 2026 · CYBER MONDAY 30 NOV</p>
   <h1>Deal Beacon</h1>
-  <p class="tagline">Real Black Friday deals, checked by hand today — every price read at the store or in a deals source that names it, with an honest verdict on whether it is really a deal.</p>
+  <p class="tagline">Every price read at the store or in a source that names it — with an honest verdict.</p>
   <ul class="stats">
     <li><strong>${stats.count}</strong> deals checked</li>
     <li><strong>${stats.newLows}</strong> new lows</li>
@@ -54,7 +59,7 @@ export function board(deals, filters, stats) {
     <li><strong>$${stats.totalSaved.toLocaleString("en-US")}</strong> total savings</li>
     <li><strong>−${stats.biggestDiscount}%</strong> deepest cut</li>
   </ul>
-  <p class="checked-line">All prices checked ${escape(filters.checkedLabel)} · Prices move fast — confirm at checkout.</p>
+  <p class="checked-line">${escape(filters.checkedSummary)} · Prices move fast — confirm at checkout.</p>
 </section>
 <section class="controls" aria-label="Find a deal">
   <label class="search-label">Search <input id="q" type="search" placeholder="Try “AirPods”, “Dyson”, “LEGO”…" value="${escape(filters.query)}"></label>
@@ -80,9 +85,9 @@ export function board(deals, filters, stats) {
   </label>
   <label>Sort by
     <select id="sort">
+      <option value="verdict"${filters.sort === "verdict" ? " selected" : ""}>New lows first</option>
       <option value="discount"${filters.sort === "discount" ? " selected" : ""}>Biggest % off</option>
       <option value="saved"${filters.sort === "saved" ? " selected" : ""}>Biggest $ saved</option>
-      <option value="verdict"${filters.sort === "verdict" ? " selected" : ""}>New lows first</option>
       <option value="price"${filters.sort === "price" ? " selected" : ""}>Lowest price</option>
     </select>
   </label>
